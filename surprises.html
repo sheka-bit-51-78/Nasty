@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маленькие сюрпризы</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="surprises" data-fx="10">
+<main>
+  <h2 class="title">Маленькие сюрпризы</h2>
+  <p class="lead">Нажимай на сердечки. Некоторые умеют шептать</p>
+  <div class="hearts" id="hearts"></div>
+  <p class="found" id="found">Найдено посланий: 0 из 8</p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="row"><button class="btn alt" id="rand">Хочу комплимент</button></div>
+  <div class="lock" id="lock" role="button" tabindex="0">🔒 Секрет. Нажми на замок три раза</div>
+  <a class="btn" href="finale.html">К финалу</a>
+</main>
+<script src="main.js"></script>
+<script>
+const words=['Ты — моя самая тёплая мысль.','Мне нравится, как ты улыбаешься, когда думаешь, что никто не видит.','Рядом с тобой тишина звучит как музыка.','Ты красива не только снаружи — главное в тебе светится изнутри.','Если закрыть глаза, я всё равно вижу тебя.','Ты делаешь мои дни ярче, даже не замечая этого.','Мир стал добрее с тех пор, как в нём есть ты.','Ты заслуживаешь самых нежных слов на свете.'];
+const extra=['Ты прекрасна сегодня. Как и вчера. Как и всегда.','Твоя улыбка — моё любимое чудо.','Ты — причина, по которой я верю в сказки.','Обними себя за меня. Крепко-крепко.','Ты умеешь быть счастьем для другого человека.'];
+const msg=document.getElementById('msg'),found=document.getElementById('found'),H=document.getElementById('hearts');
+let n=0;
+function say(t){msg.style.opacity=0;setTimeout(()=>{msg.textContent=t;msg.style.opacity=1},250)}
+words.forEach(w=>{
+  const b=document.createElement('button');b.className='hb';b.textContent='♥';b.setAttribute('aria-label','Сердечко с посланием');
+  b.onclick=e=>{say(w);burst(e.clientX,e.clientY,8);if(!b.classList.contains('used')){b.classList.add('used');found.textContent=`Найдено посланий: ${++n} из 8`;if(n===8)setTimeout(()=>say('Ты нашла все сердечки — значит, нашла и моё сердце ♥'),2600)}};
+  H.appendChild(b);
+});
+document.getElementById('rand').onclick=e=>{say(extra[Math.floor(Math.random()*extra.length)]);burst(e.clientX,e.clientY,12)};
+const lock=document.getElementById('lock');let t=0;
+function tap(e){if(lock.classList.contains('open'))return;t++;
+  if(t<3){lock.textContent=`🔒 Ещё ${3-t}…`;return}
+  lock.classList.add('open');lock.textContent='🔓 Я всегда буду рядом, даже когда далеко. Ты никогда не одна.';
+  const r=lock.getBoundingClientRect();burst(r.left+r.width/2,r.top,18)}
+lock.addEventListener('click',tap);
+lock.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')tap()});
+document.addEventListener('dblclick',e=>burst(e.clientX,e.clientY,6));
+</script></body></html>

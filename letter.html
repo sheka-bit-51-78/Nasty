@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Письмо — для Анастасии</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="letter" data-fx="12">
+<main>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Открыть конверт">
+    <div class="bd"></div><div class="fl"></div><div class="seal">♥</div>
+  </div>
+  <p class="hint" id="hint">Нажми на конверт</p>
+  <article class="letter" id="letter">
+    <p class="hello">Моя дорогая Анастасия,</p>
+    <p>Я долго думал, с чего начать, и понял: начинать нужно с тебя. С твоей улыбки, от которой в комнате становится теплее, и с голоса, который я узнаю среди тысячи других.</p>
+    <p>Рядом с тобой даже обычные дни превращаются в маленькие праздники. Ты умеешь делать мир мягче — просто тем, что ты в нём есть.</p>
+    <p>Есть мгновения, ради которых хочется останавливать время: твой смех, твой взгляд, тишина, в которой нам не нужны слова. Я храню их, как самые дорогие тайны.</p>
+    <p>Спасибо тебе за нежность, за свет и за то, что ты — это ты. Я хочу, чтобы ты знала: тебя любят искренне, глубоко и очень-очень сильно.</p>
+    <p class="sign">Навсегда твой ♥</p>
+  </article>
+  <a class="btn" id="next" href="cards.html" style="display:none">Почему ты особенная</a>
+</main>
+<script src="main.js"></script>
+<script>
+const env=document.getElementById('env'),letter=document.getElementById('letter');
+function openEnv(){
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');document.getElementById('hint').style.display='none';
+  setTimeout(()=>{env.classList.add('gone');letter.classList.add('show');
+    letter.querySelectorAll('p').forEach((p,i)=>setTimeout(()=>p.classList.add('v'),900+i*1700));
+    setTimeout(()=>document.getElementById('next').style.display='inline-block',900+5*1700);
+  },1000);
+}
+env.addEventListener('click',openEnv);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openEnv()});
+</script></body></html>

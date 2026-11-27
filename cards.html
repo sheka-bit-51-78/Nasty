@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Почему ты особенная</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="cards" data-fx="12">
+<main>
+  <h2 class="title">Почему ты особенная</h2>
+  <p class="lead">Нажимай на карточки — за каждой спрятано тёплое слово</p>
+  <div class="grid" id="grid"></div>
+  <a class="btn" href="surprises.html">К сюрпризам</a>
+</main>
+<script src="main.js"></script>
+<script>
+const items=[
+['❀','Твоя улыбка','Она как рассвет после долгой ночи: появляется — и всё вокруг оживает.'],
+['✦','Твоя душа','В тебе столько света и доброты, что рядом с тобой хочется становиться лучше.'],
+['♥','Твоя нежность','Ты умеешь согревать одним словом, одним прикосновением, одним взглядом.'],
+['☾','Твоя загадочность','Каждый день я открываю в тебе что-то новое — и никак не могу наглядеться.'],
+['❦','Твой смех','Если бы счастье имело звук, оно звучало бы именно так — как твой смех.'],
+['✧','Ты — это ты','Не нужно быть кем-то другим. Ты прекрасна именно такой, какая ты есть.']];
+const g=document.getElementById('grid');
+items.forEach(([i,t,m])=>{
+  const c=document.createElement('button');c.className='card';c.setAttribute('aria-label',t);
+  c.innerHTML=`<div class="in-c"><div class="f"><span>${i}</span><h3>${t}</h3></div><div class="b">${m}</div></div>`;
+  c.onclick=e=>{c.classList.toggle('flip');if(c.classList.contains('flip'))burst(e.clientX,e.clientY,6)};
+  g.appendChild(c);
+});
+</script></body></html>
